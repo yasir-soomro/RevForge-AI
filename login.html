@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Login – RevForge AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <script src="theme.js"></script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #080b12;
+            --bg2: #0d1120;
+            --border: rgba(255, 255, 255, .08);
+            --orange: #f97316;
+            --cyan: #22d3ee;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --text-strong: #ffffff;
+            --invert-rgb: 255, 255, 255;
+            --font: 'Outfit', sans-serif;
+        }
+
+        :root[data-theme="light"] {
+            --bg: #f8fafc;
+            --bg2: #ffffff;
+            --border: rgba(0, 0, 0, .08);
+            --orange: #f97316;
+            --cyan: #06b6d4;
+            --text: #334155;
+            --muted: #64748b;
+            --text-strong: #0f172a;
+            --invert-rgb: 0, 0, 0;
+            --font: 'Outfit', sans-serif;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        .auth-split {
+            display: flex;
+            width: 100%;
+        }
+
+        .auth-left {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .auth-right {
+            flex: 1;
+            background: var(--bg2);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media(max-width: 900px) {
+            .auth-split {
+                flex-direction: column;
+            }
+
+            .auth-right {
+                display: none;
+            }
+
+            /* Hide showcase on mobile auth */
+            .auth-left {
+                padding: 24px;
+            }
+        }
+
+        /* Form Container */
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(var(--invert-rgb), .02);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 1.6rem;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .logo .accent {
+            color: var(--orange);
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-strong);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            color: var(--muted);
+            font-size: .95rem;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(var(--invert-rgb), .05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-strong);
+            font-family: var(--font);
+            font-size: 1rem;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, .15);
+        }
+
+        .auth-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            margin-top: 10px;
+        }
+
+        .check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .check-wrap input {
+            display: none;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: inline-block;
+            position: relative;
+            transition: .2s;
+        }
+
+        .check-wrap input:checked+.checkbox {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+
+        .check-wrap input:checked+.checkbox::after {
+            content: '✓';
+            position: absolute;
+            color: #fff;
+            font-size: 12px;
+            top: -1px;
+            left: 3px;
+            font-weight: bold;
+        }
+
+        .check-label {
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .forgot-link {
+            font-size: .85rem;
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .forgot-link:hover {
+            color: var(--text-strong);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--orange), #ef4444);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            font-family: var(--font);
+            box-shadow: 0 4px 20px rgba(249, 115, 22, .3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(249, 115, 22, .5);
+        }
+
+        .auth-footer {
+            margin-top: 32px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .auth-footer a {
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            color: var(--orange);
+        }
+
+        /* Right Side Showcase */
+        .showcase-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .2;
+        }
+
+        .orb1 {
+            width: 600px;
+            height: 600px;
+            background: var(--orange);
+            top: -200px;
+            right: -200px;
+        }
+
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            background: var(--cyan);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .showcase-content {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+        }
+
+        .showcase-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--text-strong);
+            margin-bottom: 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--orange), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: rgba(var(--invert-rgb), .03);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .feat-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(34, 211, 238, .1);
+            color: var(--cyan);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feat-text h4 {
+            font-size: 1.05rem;
+            color: var(--text-strong);
+            margin-bottom: 4px;
+        }
+
+        .feat-text p {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .back-nav {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-strong);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-split">
+        <!-- LEFT: Form -->
+        <div class="auth-left">
+            <div class="back-nav">
+                <a href="index.html" class="back-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+            <div class="auth-card">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">Rev<span class="accent">Forge</span> AI</span>
+                </a>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Log in to access your garage and tune maps.</p>
+
+                <form action="dashboard.html" method="GET">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="tuner@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required />
+                    </div>
+                    <div class="auth-actions">
+                        <label class="check-wrap">
+                            <input type="checkbox" checked />
+                            <span class="checkbox"></span>
+                            <span class="check-label">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Sign In to Dashboard</button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="#">Create one</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Showcase -->
+        <div class="auth-right">
+            <div class="showcase-orb orb1"></div>
+            <div class="showcase-orb orb2"></div>
+            <div class="showcase-content">
+                <h2 class="showcase-title">Unleash the <span class="gradient-text">Algorithm</span></h2>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg></div>
+                        <div class="feat-text">
+                            <h4>Live Telemetry</h4>
+                            <p>Monitor your engine's vital signs in real-time with zero latency direct from your OBD-II
+                                port.</p>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feat-icon" style="color:var(--orange); background:rgba(249,115,22,.1);"><svg
+                                width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+                            </svg></div>
+                        <div class="feat-text">
+                            <h4>Neural Maps</h4>
+                            <p>Generate precise fuel and ignition maps trained on thousands of professional dyno pulls.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

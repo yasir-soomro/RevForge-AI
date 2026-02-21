@@ -1,0 +1,12 @@
+{
+    "hpBase": 420,
+    "tqBase": 510,
+    "efBase": 96,
+    "rpmBase": 6800,
+    "afr": "14.6",
+    "boost": "+19.4 psi",
+    "timing": "24° BTDC",
+    "iat": "32° C",
+    "knock": "0 Events",
+    "tps": "100%"
+}

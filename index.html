@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RevForge AI – AI-powered engine tuning and performance optimization platform." />
+  <link rel="icon" href="data:," />
+  <title>RevForge AI – AI-Powered Performance Tuning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
+</head>
+
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Rev<span class="accent">Forge</span> AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="theme-toggle" aria-label="Toggle Theme"
+          style="background:none; border:none; color:var(--text); cursor:pointer; padding:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path class="sun-icon"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+        <a href="login.html" class="btn-ghost">Log In</a>
+        <a href="login.html" class="btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:600;">Menu</span>
+        <button class="theme-toggle" aria-label="Toggle Theme"
+          style="background:none; border:none; color:var(--text); cursor:pointer; padding:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path class="sun-icon"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+      </div>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="login.html" class="btn-primary mobile-cta">Get Started Free</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Performance Tuning Platform
+      </div>
+      <h1 class="hero-title">
+        Forge Your Engine's<br />
+        <span class="gradient-text">True Potential</span>
+      </h1>
+      <p class="hero-subtitle">
+        RevForge AI analyzes your vehicle's ECU data in real time, then crafts precision tune maps that push horsepower,
+        torque, and efficiency to the absolute limit — safely.
+      </p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn-primary btn-lg pulse-btn">
+          <span>Start Tuning Free</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#" class="btn-ghost btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Watch Demo
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="47">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Avg HP Increase</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="120">0</span><span class="stat-suffix">K+</span>
+          <span class="stat-label">Tunes Generated</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="98">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Safe Tune Rate</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-card">
+        <div class="dash-header">
+          <div class="dash-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="dash-title">RevForge AI — Live Tune</span>
+        </div>
+        <div class="dash-body">
+          <div class="gauge-row">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" class="gauge-svg">
+                <circle cx="60" cy="60" r="50" class="gauge-track" />
+                <circle cx="60" cy="60" r="50" class="gauge-fill hp-fill" id="hpCircle" />
+              </svg>
+              <div class="gauge-label"><span class="gauge-val" id="hpVal">482</span><span class="gauge-unit">HP</span>
+              </div>
+            </div>
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" class="gauge-svg">
+                <circle cx="60" cy="60" r="50" class="gauge-track" />
+                <circle cx="60" cy="60" r="50" class="gauge-fill tq-fill" id="tqCircle" />
+              </svg>
+              <div class="gauge-label"><span class="gauge-val" id="tqVal">610</span><span class="gauge-unit">Nm</span>
+              </div>
+            </div>
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" class="gauge-svg">
+                <circle cx="60" cy="60" r="50" class="gauge-track" />
+                <circle cx="60" cy="60" r="50" class="gauge-fill ef-fill" id="efCircle" />
+              </svg>
+              <div class="gauge-label"><span class="gauge-val" id="efVal">94</span><span class="gauge-unit">EFF%</span>
+              </div>
+            </div>
+          </div>
+          <div class="live-chart">
+            <div class="chart-label">Torque Curve</div>
+            <canvas id="miniChart" width="380" height="80"></canvas>
+          </div>
+          <div class="ai-status">
+            <div class="ai-pulse"></div>
+            <span>AI Optimization Active — Analyzing 2,847 parameters</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M7 10l5 5 5-5" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- TRUST BAND -->
+  <section class="trust-band">
+    <p class="trust-label">Trusted by performance shops worldwide</p>
+    <div class="logos-track">
+      <div class="logos-inner">
+        <span class="brand-logo">BMW M Performance</span>
+        <span class="brand-logo">Garrett Turbo</span>
+        <span class="brand-logo">Mishimoto</span>
+        <span class="brand-logo">APR Motorsport</span>
+        <span class="brand-logo">Cobb Tuning</span>
+        <span class="brand-logo">ECS Tuning</span>
+        <span class="brand-logo">BMW M Performance</span>
+        <span class="brand-logo">Garrett Turbo</span>
+        <span class="brand-logo">Mishimoto</span>
+        <span class="brand-logo">APR Motorsport</span>
+        <span class="brand-logo">Cobb Tuning</span>
+        <span class="brand-logo">ECS Tuning</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Features</span>
+        <h2>Everything your dyno can't do — <span class="gradient-text">AI can</span></h2>
+        <p>From ECU data ingestion to real-world boost control, RevForge AI automates the science of performance tuning.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card feat-large reveal">
+          <div class="feat-icon-wrap" style="--c:#f97316">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <h3>Real-Time ECU Analysis</h3>
+          <p>Connect your OBD-II interface and watch RevForge AI ingest thousands of live parameters every second.</p>
+          <div class="param-grid">
+            <div class="param"><span class="p-key">AFR</span><span class="p-val ok">14.7</span></div>
+            <div class="param"><span class="p-key">Boost</span><span class="p-val warn">+18.2 psi</span></div>
+            <div class="param"><span class="p-key">Timing</span><span class="p-val ok">22° BTDC</span></div>
+            <div class="param"><span class="p-key">IAT</span><span class="p-val ok">34°C</span></div>
+            <div class="param"><span class="p-key">Knock</span><span class="p-val ok">0 Events</span></div>
+            <div class="param"><span class="p-key">RPM</span><span class="p-val">6,200</span></div>
+          </div>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon-wrap" style="--c:#a855f7">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+            </svg>
+          </div>
+          <h3>Neural Tune Maps</h3>
+          <p>Our transformer model trains on 120K+ tune sessions to generate fuel and ignition maps that outperform
+            hand-tuned ECUs.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon-wrap" style="--c:#22d3ee">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>Safety Guardrails</h3>
+          <p>Built-in knock detection, coolant temp limits, and rev-limiter logic ensure your engine never gets pushed
+            past safe boundaries.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon-wrap" style="--c:#f97316">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <h3>Virtual Dyno Simulation</h3>
+          <p>Run virtual dyno pulls before flashing. See predicted HP and torque curves across the full RPM range in
+            seconds.</p>
+        </div>
+        <div class="feat-card feat-large reveal">
+          <div class="feat-icon-wrap" style="--c:#22d3ee">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <h3>Multi-Platform Flash Support</h3>
+          <p>Compatible with MoTeC, Link ECU, Haltech, EcuFlash, and OBD-II for virtually any modern performance
+            vehicle.</p>
+          <div class="badges-row">
+            <span class="ecu-badge">MoTeC</span>
+            <span class="ecu-badge">Haltech</span>
+            <span class="ecu-badge">Link ECU</span>
+            <span class="ecu-badge">EcuFlash</span>
+            <span class="ecu-badge">AEM</span>
+            <span class="ecu-badge">+12 more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2>Three steps to peak <span class="gradient-text">performance</span></h2>
+        <p>From data to tune in under 60 seconds. No dyno days. No waiting weeks for a tuner.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <h3>Connect Your Vehicle</h3>
+          <p>Plug in our OBD-II adapter or pair your ECU via WiFi. RevForge AI begins reading live data within 10
+            seconds.</p>
+        </div>
+        <div class="step-arrow">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+            </svg>
+          </div>
+          <h3>AI Analyzes &amp; Builds Tune</h3>
+          <p>Our neural network ingests your sensor data, identifies inefficiencies, and constructs a custom tune map
+            for your exact hardware.</p>
+        </div>
+        <div class="step-arrow">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <h3>Flash &amp; Drive</h3>
+          <p>Review predicted gains, approve the tune, and flash directly to your ECU. Hit the road and feel the
+            difference instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pricing</span>
+        <h2>Simple, transparent <span class="gradient-text">pricing</span></h2>
+        <p>No hidden fees. No dyno-day charges. Pure performance at a fraction of the cost.</p>
+      </div>
+      <div class="pricing-toggle">
+        <span class="toggle-label">Monthly</span>
+        <label class="switch">
+          <input type="checkbox" id="billingToggle" />
+          <span class="slider-thumb"></span>
+        </label>
+        <span class="toggle-label">Annual <span class="save-badge">Save 30%</span></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-tier">Starter</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="price-num" data-monthly="29" data-annual="20">29</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="price-desc">Perfect for enthusiasts tuning a single vehicle at home.</p>
+          <ul class="price-features">
+            <li><span class="check">✓</span>1 Vehicle Profile</li>
+            <li><span class="check">✓</span>25 AI Tune Sessions / mo</li>
+            <li><span class="check">✓</span>OBD-II Live Data</li>
+            <li><span class="check">✓</span>Safety Guardrails</li>
+            <li><span class="mute">✗</span>Virtual Dyno</li>
+            <li><span class="mute">✗</span>Multi-ECU Flash</li>
+          </ul>
+          <a href="#" class="btn-ghost btn-full">Get Started</a>
+        </div>
+        <div class="price-card price-popular reveal">
+          <div class="popular-badge">Most Popular</div>
+          <div class="price-tier">Pro</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="price-num" data-monthly="79" data-annual="55">79</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="price-desc">For serious tuners with multiple builds and professional dyno simulation.</p>
+          <ul class="price-features">
+            <li><span class="check">✓</span>5 Vehicle Profiles</li>
+            <li><span class="check">✓</span>Unlimited AI Tune Sessions</li>
+            <li><span class="check">✓</span>OBD-II + WiFi ECU</li>
+            <li><span class="check">✓</span>Safety Guardrails</li>
+            <li><span class="check">✓</span>Virtual Dyno Simulation</li>
+            <li><span class="check">✓</span>Multi-ECU Flash Support</li>
+          </ul>
+          <a href="#" class="btn-primary btn-full">Get Started</a>
+        </div>
+        <div class="price-card reveal">
+          <div class="price-tier">Shop</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="price-num" data-monthly="199" data-annual="139">199</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="price-desc">Built for performance shops managing dozens of customer vehicles daily.</p>
+          <ul class="price-features">
+            <li><span class="check">✓</span>Unlimited Vehicle Profiles</li>
+            <li><span class="check">✓</span>Unlimited AI Tune Sessions</li>
+            <li><span class="check">✓</span>All ECU Protocols</li>
+            <li><span class="check">✓</span>Priority AI Queue</li>
+            <li><span class="check">✓</span>Client Portal &amp; Reporting</li>
+            <li><span class="check">✓</span>Dedicated Support</li>
+          </ul>
+          <a href="#" class="btn-ghost btn-full">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2>What tuners are <span class="gradient-text">saying</span></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Gained 62hp on my STI on the first tune session. The AI dialed in boost and ignition timing better than
+            any human tuner I've paid $1,500 to. Absolute game changer."</p>
+          <div class="testi-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#f97316,#ef4444)">JM</div>
+            <div><strong>Jake M.</strong><span>Subaru STI Owner, Texas</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"We've been running RevForge in our shop for 6 months. It cuts tune time from 4 hours to under 20 minutes.
+            Customers love the virtual dyno previews before we flash anything."</p>
+          <div class="testi-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#a855f7,#6366f1)">SR</div>
+            <div><strong>Sarah R.</strong><span>Owner, Apex Performance Shop</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"The safety guardrails gave me confidence to push my turbo build further than I ever would manually. No
+            knock events, no misfires. Just clean, consistent power delivery."</p>
+          <div class="testi-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#22d3ee,#3b82f6)">DK</div>
+            <div><strong>Daniel K.</strong><span>Track Day Enthusiast, California</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-orb co1"></div>
+        <div class="cta-orb co2"></div>
+        <span class="section-tag">Ready to Tune?</span>
+        <h2>Start forging performance<br />with AI — today</h2>
+        <p>No credit card required. First 5 tune sessions are completely free.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn-primary btn-lg pulse-btn">
+            <span>Start Free Trial</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#" class="btn-ghost btn-lg">Schedule a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">Rev<span class="accent">Forge</span> AI</span>
+          </a>
+          <p>The most advanced AI-powered ECU tuning platform for performance enthusiasts and professional shops.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">𝕏</a>
+            <a href="#" class="social-link">⬡</a>
+            <a href="#" class="social-link">▶</a>
+            <a href="#" class="social-link">⌥</a>
+          </div>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#">Features</a>
+            <a href="#">Pricing</a>
+            <a href="#">ECU Compatibility</a>
+            <a href="#">Changelog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="#">Documentation</a>
+            <a href="#">Tune Library</a>
+            <a href="#">API Reference</a>
+            <a href="#">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+            <a href="#">Press Kit</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RevForge AI. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

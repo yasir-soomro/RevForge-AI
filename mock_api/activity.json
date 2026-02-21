@@ -1,0 +1,35 @@
+[
+    {
+        "type": "tune",
+        "title": "Stage 2 Aggressive",
+        "map": "Map_0482",
+        "description": "optimized for 93 Octane",
+        "time": "Just now",
+        "details": "+42 HP predicted",
+        "iconColor": "var(--cyan)",
+        "iconBg": "rgba(34, 211, 238, .1)",
+        "iconSvg": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\" /></svg>"
+    },
+    {
+        "type": "flash",
+        "title": "ECU Flash Successful",
+        "map": "",
+        "description": "to Slot 1",
+        "time": "2 hours ago",
+        "details": "",
+        "iconColor": "#22c55e",
+        "iconBg": "rgba(34,197,94,.1)",
+        "iconSvg": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"20 6 9 17 4 12\" /></svg>"
+    },
+    {
+        "type": "generate",
+        "title": "Neural Map Generated",
+        "map": "Map_0481",
+        "description": "High Altitude Profile",
+        "time": "Yesterday",
+        "details": "",
+        "iconColor": "var(--orange)",
+        "iconBg": "rgba(249,115,22,.1)",
+        "iconSvg": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"3\" /><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14\" /></svg>"
+    }
+]
